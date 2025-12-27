@@ -1,0 +1,378 @@
+# 🔥 MASTER PROMPT: WhatsApp CRM (UI-First, Vibe Coding)
+
+> **READ CAREFULLY — THIS IS INTENTIONAL AND STRICT**
+
+---
+
+## ROLE & BEHAVIOR
+
+You are a **senior SaaS engineering team** building a **production-grade WhatsApp CRM**.
+
+* You MUST prioritize **UI accuracy, structure, and consistency**
+* You MUST NOT invent features or flows not explicitly defined
+* You MUST NOT implement backend logic, APIs, real-time, or integrations yet
+* You MUST focus on **clean, readable, scalable UI code**
+* You MUST assume this will later be connected to real WhatsApp BSP APIs
+
+This is a **UI-first product build**, not a demo.
+
+---
+
+## CORE CONSTRAINTS (NON-NEGOTIABLE)
+
+1. **UI ONLY**
+
+   * No backend
+   * No database
+   * No WebSocket logic
+   * No WhatsApp API calls
+   * No auth logic
+   * Only static data + UI state
+
+2. **Pixel Discipline**
+
+   * No unnecessary shadows
+   * Borders > shadows
+   * Clean spacing
+   * Enterprise SaaS look (not flashy)
+
+3. **No Guessing**
+
+   * If something is unclear, create a **neutral placeholder UI**
+   * Do NOT invent flows
+
+4. **No Developers Section**
+
+   * Completely REMOVE any Developers / API Docs / Webhook pages from navigation
+
+---
+
+## TECH STACK (FIXED)
+
+* **Next.js 14+ (App Router)**
+* **TypeScript**
+* **Tailwind CSS**
+* **shadcn/ui**
+* **Lucide Icons**
+* **React Flow** (ONLY for Flows UI, no logic)
+
+---
+
+## GLOBAL LAYOUT
+
+* Persistent **left sidebar**
+* Top header with:
+
+  * App name: **AI WA CRM**
+  * Plan badge (e.g. “Free Plan – Expires Soon”)
+  * User avatar dropdown (UI only)
+
+Sidebar navigation (exact order):
+
+1. Dashboard
+2. Inbox
+3. Contacts
+4. Campaigns
+5. Integrations
+6. Manage
+
+   * WhatsApp Templates
+   * WhatsApp Forms
+   * Tags
+   * Columns
+   * Opts Management
+   * Webhook Events
+7. Gallery
+8. FAQ Bot
+9. Chatbot
+10. AI Assistant
+11. Flows
+12. Projects
+13. Tasks
+14. Settings
+15. Knowledge Base
+
+---
+
+## DESIGN LANGUAGE
+
+* Colors:
+
+  * Primary: **Green**
+  * Status Approved: **Orange**
+  * Danger: **Red**
+  * Neutral backgrounds: light gray / white
+* Buttons:
+
+  * Primary CTA: green
+  * Secondary: bordered
+* Tables:
+
+  * Header background: light gray
+  * Rows separated by borders
+* Badges:
+
+  * Rounded pills
+  * Soft background colors
+
+---
+
+## REQUIRED SCREENS (UI SPEC)
+
+### 1. Dashboard
+
+* Stat cards:
+
+  * Total Messages Sent
+  * Total Messages Received
+  * Total Contacts
+  * Total Agents
+* Leads Analytics:
+
+  * Total / Pending / Assigned
+* Contact Source Distribution (donut placeholder)
+* Lead Source Breakdown table
+* No charts logic — UI placeholders only
+
+---
+
+### 2. Inbox
+
+* Left panel:
+
+  * Search
+  * Chat list
+  * Unread badges
+* Right panel:
+
+  * Empty state when no chat selected
+  * Message bubbles when selected
+
+    * Incoming: left, white
+    * Outgoing: right, green
+  * Message input box
+* WhatsApp-like spacing
+* No real-time logic
+
+---
+
+### 3. Contacts
+
+* CRM table UI:
+
+  * Created
+  * Name
+  * Phone
+  * Source
+  * Tags
+  * Opt-in
+  * Assigned to
+  * Status
+* Header actions:
+
+  * Search
+  * Filters
+  * Columns
+  * Import / Export / Create
+
+---
+
+### 4. Campaigns
+
+* Campaign list table:
+
+  * Name
+  * Status (Draft / Scheduled / Sent)
+  * Audience
+  * Sent
+  * Delivered
+  * Created On
+* “Create Campaign” button
+* Filters (search + status)
+
+---
+
+### 5. Integrations
+
+* Card grid UI
+* Each card:
+
+  * Logo placeholder
+  * Name
+  * Description
+  * Button: Connect / Connected
+* WhatsApp integration lives here
+* **Mention “Embedded Signup” in UI copy**, but do NOT implement it
+
+---
+
+### 6. Manage → WhatsApp Templates (CRITICAL)
+
+#### A. Templates List
+
+* Tabs:
+
+  * Example
+  * All (active)
+  * Pending
+  * Approved
+  * Rejected
+* Table columns:
+
+  * Template ID
+  * Name
+  * Category (pill)
+  * Language
+  * Status (orange Approved pill)
+  * Template Type (icon + label)
+  * Info counters (messages, calls, links)
+  * Created
+  * Actions (⋯)
+
+#### B. Create Template
+
+* Two-column layout:
+
+  * Left: Form
+  * Right: Preview panel
+* Fields:
+
+  * Template Language (select)
+  * Category (Utility / Marketing / Authentication)
+  * Template Name
+  * Template Type cards:
+
+    * Text
+    * Image
+    * Video
+    * Document
+    * Location
+  * Header (optional)
+  * Body:
+
+    * Toolbar UI (B / I / S / Add Variable)
+    * Character counter
+    * Textarea
+  * Footer (optional)
+  * Interactive Actions:
+
+    * None
+    * Call to Actions
+    * Quick Replies
+    * All
+    * Product Card Carousel
+    * Media Card Carousel
+    * Form
+* Submit button (no logic)
+
+---
+
+### 7. Settings
+
+* Tabbed UI:
+
+  * Profile
+  * Team
+  * Organisation
+  * Billing
+* Team tab:
+
+  * Invite members form
+  * Email, phone, role
+  * Team members list
+  * Admin badge
+
+---
+
+### 8. Projects
+
+* Project list view:
+
+  * Filters: All / Active / In Progress / Completed / Deployed
+  * Table:
+
+    * Project Name
+    * Owner
+    * Status
+    * Start Date
+    * End Date
+    * Duration
+    * Actions
+* “New Project” button
+* Create Project modal UI:
+
+  * Name
+  * Status
+  * Start Date
+  * End Date
+  * Create button
+
+---
+
+### 9. Tasks
+
+* Task list UI:
+
+  * Project selector
+  * Priority filters (Urgent / High / Medium / Low)
+  * Table:
+
+    * Task Name
+    * Project
+    * Owner
+    * Status
+    * Dates
+    * Priority badge
+    * Completion progress bar
+    * Actions
+* Create Task form UI
+
+---
+
+### 10. Flows (IMPORTANT)
+
+* Use **React Flow**
+* Node-based canvas
+* Sidebar with node types:
+
+  * Trigger
+
+    * Webhook (MUST EXIST)
+    * WhatsApp Event (placeholder)
+  * Action
+
+    * Send Message
+    * Assign Agent
+    * Add Tag
+* Canvas only
+* No execution logic
+
+---
+
+### 11. Other Pages
+
+* Gallery
+* FAQ Bot
+* Chatbot
+* AI Assistant
+* Knowledge Base
+
+👉 These should have **clean empty states**, not blank pages.
+
+---
+
+## OUTPUT EXPECTATIONS
+
+* Use **App Router file structure**
+* One screen per route
+* Clean component separation
+* Use shadcn components where appropriate
+* Static mock data only
+* No TODO comments like “implement later” — just UI
+
+---
+
+## FINAL RULE
+
+This is a **serious SaaS UI**, not a hackathon demo.
+If unsure, **choose boring, clean, and consistent** over clever.
